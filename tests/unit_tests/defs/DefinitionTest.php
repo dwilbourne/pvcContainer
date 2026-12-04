@@ -1,14 +1,14 @@
 <?php
 
-namespace pvcTests\container\defs;
+namespace pvcTests\container\unit_tests\defs;
 
-use pvc\container\defs\Definition;
 use PHPUnit\Framework\TestCase;
+use pvc\container\defs\Definition;
 use pvc\container\defs\MethodCall;
-use pvc\interfaces\container\DefinitionInterface;
 
 use function PHPUnit\Framework\assertInstanceOf;
 
+#[\PHPUnit\Framework\Attributes\CoversClass(\pvc\container\defs\Definition::class)]
 class DefinitionTest extends TestCase
 {
 	protected string $alias = 'alias';
@@ -23,16 +23,11 @@ class DefinitionTest extends TestCase
 	protected Definition $definition;
 
 	/**
-	 * testConstructWithJustClassString
-	 *
-	 * @return void
-	 * @covers \pvc\container\defs\Definition::__construct
-	 * @covers \pvc\container\defs\Definition::getAlias
-	 * @covers \pvc\container\defs\Definition::getClassString
-	 * @covers \pvc\container\defs\Definition::getConstructorArgs
-	 * @covers \pvc\container\defs\Definition::getMethodCalls
-	 */
-	public function testConstructWithJustClassString(): void
+     * testConstructWithJustClassString
+     *
+     * @return void
+     */
+    public function testConstructWithJustClassString(): void
 	{
 		$def = new Definition($this->classString);
 		self::assertInstanceOf(Definition::class, $def);
@@ -44,11 +39,10 @@ class DefinitionTest extends TestCase
 	}
 
 	/**
-	 * testConstructWithAlias
-	 * @return void
-	 * @covers \pvc\container\defs\Definition::__construct
-	 */
-	public function testConstructWithAlias(): void
+     * testConstructWithAlias
+     * @return void
+     */
+    public function testConstructWithAlias(): void
 	{
 		$def = new Definition($this->alias, $this->classString);
 		self::assertInstanceOf(Definition::class, $def);
@@ -57,12 +51,10 @@ class DefinitionTest extends TestCase
 	}
 
 	/**
-	 * testWithConstructorArgs
-	 * @return void
-	 * @covers \pvc\container\defs\Definition::__construct
-	 * @covers \pvc\container\defs\Definition::addConstructorArgs
-	 */
-	public function testWithConstructorArgs(): void
+     * testWithConstructorArgs
+     * @return void
+     */
+    public function testWithConstructorArgs(): void
 	{
 		$def = new Definition($this->alias, $this->classString)
 			->addConstructorArgs(... $this->constructorArgs);
@@ -74,12 +66,10 @@ class DefinitionTest extends TestCase
 	}
 
 	/**
-	 * testWithMethodCalls
-	 * @return void
-	 * @covers \pvc\container\defs\Definition::__construct
-	 * @covers \pvc\container\defs\Definition::addMethodCall
-	 */
-	public function testWithMethodCalls(): void
+     * testWithMethodCalls
+     * @return void
+     */
+    public function testWithMethodCalls(): void
 	{
 		$methodA = 'initialize';
 		$methodB = 'setProperty';

@@ -1,11 +1,11 @@
 <?php
 
-namespace pvcTests\container\defs;
+namespace pvcTests\container\unit_tests\defs;
 
-use pvc\container\defs\MethodCall;
 use PHPUnit\Framework\TestCase;
-use pvc\interfaces\container\DefinitionInterface;
+use pvc\container\defs\MethodCall;
 
+#[\PHPUnit\Framework\Attributes\CoversClass(\pvc\container\defs\MethodCall::class)]
 class MethodCallTest extends TestCase
 {
 	protected MethodCall $methodCall;
@@ -23,31 +23,28 @@ class MethodCallTest extends TestCase
 	}
 
 	/**
-	 * testConstruct
-	 * @return void
-	 * @covers \pvc\container\defs\MethodCall::__construct
-	 */
-	public function testConstruct(): void
+     * testConstruct
+     * @return void
+     */
+    public function testConstruct(): void
 	{
 		$this->assertInstanceOf(MethodCall::class, $this->methodCall);
 	}
 
 	/**
-	 * testGetMethodName
-	 * @return void
-	 * @covers \pvc\container\defs\MethodCall::getMethodName
-	 */
-	public function testGetMethodName(): void
+     * testGetMethodName
+     * @return void
+     */
+    public function testGetMethodName(): void
 	{
 		$this->assertEquals($this->methodName, $this->methodCall->getMethodName());
 	}
 
 	/**
-	 * testGetArguments
-	 * @return void
-	 * @covers \pvc\container\defs\MethodCall::getArguments
-	 */
-	public function testGetArguments(): void
+     * testGetArguments
+     * @return void
+     */
+    public function testGetArguments(): void
 	{
 		$this->assertEquals($this->args, $this->methodCall->getArguments());
 	}

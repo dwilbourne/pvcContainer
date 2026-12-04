@@ -1,28 +1,30 @@
 <?php
 
-namespace pvcTests\container;
+namespace pvcTests\container\unit_tests;
 
 use PHPUnit\Framework\MockObject\MockObject;
+use PHPUnit\Framework\TestCase;
 use Psr\Container\ContainerInterface;
 use pvc\container\Container;
-use PHPUnit\Framework\TestCase;
 use pvc\interfaces\container\ContainerBuilderInterface;
 use pvc\interfaces\container\DefinitionInterface;
+use pvcTests\container\FixtureLocator;
 
+#[\PHPUnit\Framework\Attributes\CoversClass(\pvc\container\Container::class)]
 class ContainerTest extends TestCase
 {
 	protected ContainerBuilderInterface $builder;
 
 	protected ContainerInterface&MockObject $psrInterface;
 
-	protected string $definitionsFile = __DIR__.'/fixture/definitions.php';
+	protected string $definitionsFile;
 
 	protected Container $container;
 
 	protected function setUp(): void
 	{
 		/** @var array<DefinitionInterface> $definitions */
-		$definitions = include $this->definitionsFile;
+		$definitions = include FixtureLocator::getFixturePath() . '/definitions.php';
 		$this->builder = $this->createMock(ContainerBuilderInterface::class);
 		$this->psrInterface = $this->createMock(ContainerInterface::class);
 		$this->builder->method('build')->willReturn($this->psrInterface);
@@ -30,32 +32,29 @@ class ContainerTest extends TestCase
 	}
 
 	/**
-	 * testConstruct
-	 * @return void
-	 * @covers \pvc\container\Container::__construct
-	 */
-	public function testConstruct(): void
+     * testConstruct
+     * @return void
+     */
+    public function testConstruct(): void
 	{
 		self::assertInstanceOf(Container::class, $this->container);
 	}
 
 	/**
-	 * testHas
-	 * @return void
-	 * @covers \pvc\container\Container::has
-	 */
-	public function testHas(): void
+     * testHas
+     * @return void
+     */
+    public function testHas(): void
 	{
 		$this->psrInterface->expects(self::once())->method('has')->willReturn(true);
 		self::assertTrue($this->container->has('foo'));
 	}
 
 	/**
-	 * testHas
-	 * @return void
-	 * @covers \pvc\container\Container::get
-	 */
-	public function testGet(): void
+     * testHas
+     * @return void
+     */
+    public function testGet(): void
 	{
 		$alias = 'foo';
 		$containerEntry = 'some value';

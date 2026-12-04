@@ -1,13 +1,12 @@
 <?php
 
-namespace pvcTests\container\defs;
+namespace pvcTests\container\unit_tests\defs;
 
-use PHPUnit\Framework\MockObject\MockObject;
-use pvc\container\defs\DefinitionCollection;
 use PHPUnit\Framework\TestCase;
+use pvc\container\defs\DefinitionCollection;
 use pvc\interfaces\container\DefinitionInterface;
-use pvc\interfaces\validator\ValTesterInterface;
 
+#[\PHPUnit\Framework\Attributes\CoversClass(\pvc\container\defs\DefinitionCollection::class)]
 class DefinitionCollectionTest extends TestCase
 {
 	protected DefinitionCollection $definitionCollection;
@@ -17,22 +16,19 @@ class DefinitionCollectionTest extends TestCase
 	}
 
 	/**
-	 * testConstruct
-	 * @return void
-	 * @covers \pvc\container\defs\DefinitionCollection::__construct
-	 */
-	public function testConstruct(): void
+     * testConstruct
+     * @return void
+     */
+    public function testConstruct(): void
 	{
 		$this->assertInstanceOf(DefinitionCollection::class, $this->definitionCollection);
 	}
 
 	/**
-	 * testHydrate
-	 * @return void
-	 * @covers \pvc\container\defs\DefinitionCollection::hydrate
-	 * @covers \pvc\container\defs\DefinitionCollection::hasKey
-	 */
-	public function testHydrate(): void
+     * testHydrate
+     * @return void
+     */
+    public function testHydrate(): void
 	{
 		$def1 = $this->createMock(DefinitionInterface::class);
 		$alias1 = 'alias1';
